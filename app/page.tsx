@@ -1,79 +1,199 @@
+"use client"
 import Image from "next/image";
+import { useEffect,useState } from "react";
 export default function Home() {
+
+  const [timeLeft, setTimeLeft] = useState({
+    Days: 0,
+    Hours: 0,
+    Minutes: 0,
+    Seconds: 0,
+  });
+
+  useEffect(() => {
+    const targetDate = new Date("2026-12-07T00:00:00+01:00").getTime();
+
+    const updateCountdown = () => {
+      const now = Date.now();
+      const difference = Math.max(0, targetDate - now);
+
+      setTimeLeft({
+        Days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        Hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+        Minutes: Math.floor((difference / (1000 * 60)) % 60),
+        Seconds: Math.floor((difference / 1000) % 60),
+      });
+    };
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <main className="min-h-screen">
 
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-6 py-5 shadow-sm md:px-12">
-        <h1 className="text-2xl font-bold text-[#542477]">
+        <h1 className="text-2xl font-bold text-[#16072E]">
           Royal Hair Beauty
         </h1>
 
-        <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#542477]">
-          <a href="#home" className="hover:text-[#D6B45D]">Home</a>
-          <a href="/shop" className="hover:text-[#D6B45D]">Shop</a>
-          <a href="#about" className="hover:text-[#D6B45D]">About Us</a>
+        <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#16072E]">
+          <a href="#home" className="hover:text-[#D8B76A]">Home</a>
+          <a href="#waitlist" className="hover:text-[#D8B76A]">Shop</a>
+          <a href="#about" className="hover:text-[#D8B76A]">About Us</a>
         </nav>
-
-        <a href="/cart" className="font-semibold text-[#542477]">
-          Cart
-        </a>
       </header>
 
 
       {/* HERO SECTION */}
       <section
         id="home"
-        className="grid items-center gap-12 bg-gradient-to-br from-white via-[#B995DC] to-[#542477] px-6 py-20 md:grid-cols-2 md:px-16"
+        className="grid items-center gap 12 bg-[#F7F2E8] to-[#16072E] px-6 py-10 md:py-14 md:grid-cols-2 md:px-16"
       >
         <div>
-          <p className="mb-4 font-semibold uppercase tracking-[0.2em] text-[#542477]">
-            Welcome to Royal Hair Beauty
+          <p className="mb-4 font-semibold uppercase tracking-[0.2em] text-[#16072E]">
+            WELCOME TO ROYAL HAIR BEAUTY
           </p>
 
-          <h2 className="mb-6 text-4xl font-bold leading-tight text-[#542477] md:text-6xl">
-           Royal Hair<br></br>
-          Beauty
+          <h2 className="mb-6 text-4xl font-bold leading-tight text-[#16072E] md:text-6xl">
+           Healthy hair<br></br>
+           for a regal you.
           </h2>
 
-          <p className="mb-8 max-w-lg font-semibold leading-8 text-[#542477] md:text-xl">
-          Healthy hair care for a regal you.
+          <p className="mb-8 max-w-lg font-semibold leading-8 text-[#16072E] md:text-xl">
+          Discover quality hair-care essentials and accessories designed to keep your hair healthy,
+          beautiful and well cared for.
           </p>
 
           <a
-            href="/shop"
-            className="inline-block rounded-md bg-[#D6B45D] px-8 py-4 font-semibold text-[#542477] hover:opacity-90"
+            href="#waitlist"
+            className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
           >
             Shop Now
           </a>
         </div>
 
-        <div className="relative h-[500px] w-full md:scale-110">
+        <div className="relative h-[400px] w-full max-w-md mx-auto md:h-[450px]">
   <Image
-    src="/images/promo image.jpeg"
-    alt="Royal Beauty promotional flyer"
+    src="/images/main.jpeg"
+    alt="Royal Hair Beauty promotional flyer"
     fill
-    className="object-contain"
+    className="object-contain
+    brightness-90"
     priority
   />
 </div>
       </section>
+    {/*CATEGORIES SECTION */}
+<section
+  id="categories"
+  className="bg-[#F7F2E8] border-t-2 border-[#D8B76A] px-6 py-20 md:px-16"
+>
+  <div className="mx-auto max-w-7xl">
+    <div className="mb-5 text-center">
+      <p className="mb-7 text-sm font-semibold uppercase tracking-[0.18em] text-[#16072E]">
+        Explore Our Collections
+      </p>
+
+      <h2 className="-translate-y-4 text-3xl font-bold text-[#16072E] md:text-4xl">
+        Find What Your Hair Needs
+      </h2>
+
+<div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+  {/* Category 1 */}
+  <div className="overflow-hidden rounded-xl border border-[#D8B76A]/40">
+    <div className="h-64 bg-[#E9E0D2] flex items-center justify-center">
+      <span className="text-[#16072E]">Image coming soon</span>
+    </div>
+    <div className="p-5">
+      <h3 className="text-lg font-bold text-[#16072E]">
+        Hair Care Accessories
+      </h3>
+      <p className="mt-2 text-sm text-gray-600">
+        Essentials to support healthy hair care.
+      </p>
+    </div>
+  </div>
+
+  {/* Category 2 */}
+  <div className="overflow-hidden rounded-xl border border-[#D8B76A]/40">
+    <div className="h-64 bg-[#E9E0D2] flex items-center justify-center">
+      <span className="text-[#16072E]">Image coming soon</span>
+    </div>
+    <div className="p-5">
+      <h3 className="text-lg font-bold text-[#16072E]">
+        Hair Accessories
+      </h3>
+      <p className="mt-2 text-sm text-gray-600">
+        Beautiful accessories for your hair.
+      </p>
+    </div>
+  </div>
+
+  {/* Category 3 */}
+  <div className="overflow-hidden rounded-xl border border-[#D8B76A]/40">
+    <div className="h-64 bg-[#E9E0D2] flex items-center justify-center">
+      <span className="text-[#16072E]">Image coming soon</span>
+    </div>
+    <div className="p-5">
+      <h3 className="text-lg font-bold text-[#16072E]">
+        Hair Styling Products
+      </h3>
+      <p className="mt-2 text-sm text-gray-600">
+        Products for effortless hair styling.
+      </p>
+    </div>
+  </div>
+
+  {/* Category 4 */}
+  <div className="overflow-hidden rounded-xl border border-[#D8B76A]/40">
+    <div className="h-64 bg-[#E9E0D2] flex items-center justify-center">
+      <span className="text-[#16072E]">Image coming soon</span>
+    </div>
+    <div className="p-5">
+      <h3 className="text-lg font-bold text-[#16072E]">
+        Natural Hair Products
+      </h3>
+      <span className="mt-3 inline-block text-xs font-semibold uppercase tracking-wider text-[#16072E]">
+        Coming soon
+      </span>
+    </div>
+  </div>
+
+</div>
+
+    </div>
+    <div className="mt-12 text-center">
+  <a
+    href="#waitlist"
+    className="inline-block rounded-md border border-[#D8B76A] bg-[#16072E] px-10 py-4 font-semibold text-[#D8B76A]  hover:text-[#D8B76A]"
+  >
+    Explore Now
+  </a>
+</div>
+  </div>
+</section>
+
 
 
       {/* PROMOTIONAL SECTION */}
       <section
         id="promotions"
-        className="bg-gradient-to-r from-[#542477] via-[#8051A8] to-[#B995DC] px-6 py-20 text-center"
+        className="bg-[#16072E] px-6 py-20 text-center"
       >
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#D6B45D]">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-[#D8B76A]">
           Something Special Is Coming
         </p>
 
-        <h2 className="mb-5 text-3xl font-bold text-white md:text-5xl">
+        <h2 className="mb-5 text-3xl font-bold text-[#F7F2E8] md:text-5xl">
           Exclusive Royal Hair Beauty Offers
         </h2>
 
-        <p className="mx-auto mb-8 max-w-xl leading-7 text-white/90">
+        <p className="mx-auto mb-8 max-w-xl leading-7 text-[#F7F2E8]">
           Get ready for exciting offers that will be of great benefit to your hair.
         </p>
 
@@ -81,9 +201,11 @@ export default function Home() {
           {["Days", "Hours", "Minutes", "Seconds"].map((unit) => (
             <div
               key={unit}
-              className="min-w-[85px] rounded-lg bg-white px-5 py-4 text-[#542477] shadow-md"
+              className="min-w-[85px] rounded-lg bg-white px-5 py-4 text-[#16072E] shadow-md"
             >
-              <p className="text-2xl font-bold">00</p>
+              <p className="text-2xl font-bold">
+  {timeLeft[unit as keyof typeof timeLeft].toString().padStart(2, "0")}
+</p>
               <p className="text-xs">{unit}</p>
             </div>
           ))}
@@ -91,7 +213,7 @@ export default function Home() {
 
         <a
           href="/shop"
-          className="inline-block rounded-md bg-[#D6B45D] px-8 py-4 font-semibold text-[#542477] hover:opacity-90"
+          className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
         >
           Explore Offers
         </a>
@@ -99,12 +221,13 @@ export default function Home() {
 
 
       {/* WAITLIST SECTION */}
-      <section className="bg-white px-6 py-20 text-center">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#D6B45D]">
+      <section id="waitlist"
+      className="bg-[#F7F2E8] px-6 py-20 text-center">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#D8B76A]">
           Stay Connected
         </p>
 
-        <h2 className="mb-5 text-3xl font-bold text-[#542477] md:text-5xl">
+        <h2 className="mb-5 text-3xl font-bold text-[#16072E] md:text-5xl">
           Join the Royal Hair Beauty Family
         </h2>
 
@@ -113,18 +236,17 @@ export default function Home() {
           offers and everything happening at Royal Hair Beauty.
         </p>
 
-        <form className="mx-auto flex max-w-xl flex-col gap-4 sm:flex-row">
+        <form className="mx-auto flex max-w-xl flex-col items-center gap-4">
           <input
             type="email"
             placeholder="Enter your email address"
             required
-            className="min-w-0 flex-1 rounded-md border border-[#B995DC] px-5 py-4 text-gray-800 outline-none focus:ring-2 focus:ring-[#B995DC]"
+            className="min-w-0 flex-1 rounded-md border border-[#D8B76A] px-5 py-4 text-gray-800 outline-none focus:ring-2 focus:ring-[#D8B76A]"
           />
 
           <button
             type="submit"
-            className="rounded-md bg-[#D6B45D] px-8 py-4 font-semibold text-[#542477] hover:opacity-90"
-          >
+            className="w-full sm:w-auto rounded-md bg-[#16072E] px-8 py-4 font-semibold text-[#F7F2E8] transition hover:bg-[#D8B76A] hover:text-[#16072E]">
             Join Waitlist
           </button>
         </form>
@@ -138,34 +260,34 @@ export default function Home() {
       {/* ABOUT SECTION */}
       <section
         id="about"
-        className="bg-gradient-to-br from-white via-[#F5EFFA] to-[#E8D9F2] px-6 py-20"
+        className="bg-[#F7F2E8] border-t border-[#16072E] pt-16"
       >
         <div className="mx-auto max-w-5xl">
 
           <div className="mb-12 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#D6B45D]">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#D8B76A]">
               Get to Know Us
             </p>
 
-            <h2 className="text-3xl font-bold text-[#542477] md:text-5xl">
+            <h2 className="text-3xl font-bold text-[#16072E] md:text-5xl">
               About Royal Hair Beauty
             </h2>
           </div>
 
           <div className="mb-12 text-center">
-            <h3 className="mb-4 text-2xl font-semibold text-[#542477]">
+            <h3 className="mb-4 text-2xl font-semibold text-[#16072E]">
               Our Story
             </h3>
 
             <p className="mx-auto max-w-3xl leading-8 text-gray-700">
-              At Royal Beauty, we bring beauty and hair care together through quality products and professional hairstyling services. From caring for your hair to creating beautiful styles, we make every experience feel special and regal.
+              At Royal Hair Beauty, we bring beauty and hair care together through quality products and professional hairstyling services. From caring for your hair to creating beautiful styles, we make every experience feel special and regal.
             </p>
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
 
-            <div className="rounded-2xl border border-[#B995DC] bg-white/80 p-8">
-              <h3 className="mb-4 text-2xl font-semibold text-[#542477]">
+            <div className="rounded-2xl border border-[#D8B76A] bg-white/80 p-8">
+              <h3 className="mb-4 text-2xl font-semibold text-[#16072E]">
                 Our Vision
               </h3>
 
@@ -174,22 +296,22 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#B995DC] bg-white/80 p-8">
-              <h3 className="mb-4 text-2xl font-semibold text-[#542477]">
+            <div className="rounded-2xl border border-[#D8B76A] bg-white/80 p-8">
+              <h3 className="mb-4 text-2xl font-semibold text-[#16072E]">
                 Our Mission
               </h3>
 
               <p className="leading-8 text-gray-700">
-                 To foster healthiness and innovation through the production of haircare products and accessories , provisions of useful information, providing training and fostering accessibility and royalty in operation
+                 To foster healthiness and innovation through the production of haircare products and accessories , provisions of useful information, providing training and fostering accessibility and royalty in operation.
               </p>
             </div>
 
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12 mb-12 text-center">
             <a
               href="/shop"
-              className="inline-block rounded-md bg-[#D6B45D] px-8 py-4 font-semibold text-[#542477] hover:opacity-90"
+              className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
             >
               Explore Our Collection
             </a>
@@ -200,13 +322,13 @@ export default function Home() {
 
 
       {/* FOOTER */}
-      <footer className="bg-[#542477] px-6 py-14 text-white md:px-12">
+      <footer className="bg-[#16072E] px-6 py-14 text-white md:px-12">
 
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
 
           <div>
-            <h2 className="mb-4 text-2xl font-bold text-[#D6B45D]">
-              Royal Beauty
+            <h2 className="mb-4 text-2xl font-bold text-[#D8B76A]">
+              Royal Hair Beauty
             </h2>
 
             <p className="max-w-sm text-sm leading-7 text-white/80">
@@ -216,26 +338,34 @@ export default function Home() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-[#D6B45D]">
+            <h3 className="mb-4 text-lg font-semibold text-[#D8B76A]">
               Quick Links
             </h3>
 
             <ul className="space-y-3 text-sm text-white/80">
               <li><a href="#home">Home</a></li>
-              <li><a href="/shop">Shop</a></li>
+              <li><a href="#waitlist">Shop</a></li>
               <li><a href="#about">About Us</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 className="mb-4 text-lg font-semibold text-[#D6B45D]">
+            <h3 className="mb-4 text-lg font-semibold text-[#D8B76A]">
               Customer Care
             </h3>
 
             <ul className="space-y-3 text-sm text-white/80">
-              <li>Contact Us</li>
+            <li>
+  <a
+    href="https://wa.me/2349030635439"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hover:text-[#D8B76A] transition"
+  >
+    Contact Us
+  </a>
+</li>
               <li>Delivery Information</li>
-              <li>Privacy Policy</li>
               <li>Terms and Conditions</li>
             </ul>
           </div>
@@ -244,7 +374,7 @@ export default function Home() {
 
         <div className="mx-auto mt-12 max-w-6xl border-t border-white/20 pt-6 text-center">
           <p className="text-sm text-white/70">
-            © 2026 Royal Beauty. All rights reserved.
+            © 2026 Royal Hair Beauty. All rights reserved.
           </p>
         </div>
 
