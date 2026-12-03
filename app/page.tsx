@@ -279,7 +279,7 @@ export default function Home() {
               Our Story
             </h3>
 
-            <p className="mx-auto max-w-3xl leading-8 text-gray-700">
+            <p className="mx-auto max-w-3xl text-base md:text-lg lg:text-xl leading-7 md:leading-8 text-gray-700">
               At Royal Hair Beauty, we bring beauty and hair care together through quality products and professional hairstyling services. From caring for your hair to creating beautiful styles, we make every experience feel special and regal.
             </p>
           </div>
