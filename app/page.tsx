@@ -1,38 +1,11 @@
-"use client"
 import Image from "next/image";
-import { useEffect,useState } from "react";
+import Countdown from "@/components/Countdown";
+import PromoModal from "@/components/PromoModal";
+
 export default function Home() {
-
-  const [timeLeft, setTimeLeft] = useState({
-    Days: 0,
-    Hours: 0,
-    Minutes: 0,
-    Seconds: 0,
-  });
-
-  useEffect(() => {
-    const targetDate = new Date("2026-12-07T00:00:00+01:00").getTime();
-
-    const updateCountdown = () => {
-      const now = Date.now();
-      const difference = Math.max(0, targetDate - now);
-
-      setTimeLeft({
-        Days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-        Hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-        Minutes: Math.floor((difference / (1000 * 60)) % 60),
-        Seconds: Math.floor((difference / 1000) % 60),
-      });
-    };
-
-    updateCountdown();
-    const timer = setInterval(updateCountdown, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   return (
     <main className="min-h-screen">
+      <PromoModal />
 
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-6 py-5 shadow-sm md:px-12">
@@ -42,7 +15,7 @@ export default function Home() {
 
         <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#16072E]">
           <a href="#home" className="hover:text-[#D8B76A]">Home</a>
-          <a href="#waitlist" className="hover:text-[#D8B76A]">Shop</a>
+          <a href="#promotions" className="hover:text-[#D8B76A]">Shop</a>
           <a href="#about" className="hover:text-[#D8B76A]">About Us</a>
         </nav>
       </header>
@@ -51,7 +24,7 @@ export default function Home() {
       {/* HERO SECTION */}
       <section
         id="home"
-        className="grid items-center gap 12 bg-[#F7F2E8] to-[#16072E] px-6 py-10 md:py-14 md:grid-cols-2 md:px-16"
+        className="grid items-center gap-12 bg-[#F7F2E8] px-6 py-10 md:py-14 md:grid-cols-2 md:px-16"
       >
         <div>
           <p className="mb-4 font-semibold uppercase tracking-[0.2em] text-[#16072E]">
@@ -69,7 +42,7 @@ export default function Home() {
           </p>
 
           <a
-            href="#waitlist"
+            href="#promotions"
             className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
           >
             Shop Now
@@ -81,6 +54,7 @@ export default function Home() {
     src="/images/main.jpeg"
     alt="Royal Hair Beauty promotional flyer"
     fill
+    sizes="(min-width: 768px) 28rem, 100vw"
     className="object-contain
     brightness-90"
     priority
@@ -93,14 +67,15 @@ export default function Home() {
   className="bg-[#F7F2E8] border-t-2 border-[#D8B76A] px-6 py-20 md:px-16"
 >
   <div className="mx-auto max-w-7xl">
-    <div className="mb-5 text-center">
-      <p className="mb-7 text-sm font-semibold uppercase tracking-[0.18em] text-[#16072E]">
+    <div className="mb-10 text-center">
+      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#16072E]">
         Explore Our Collections
       </p>
 
-      <h2 className="-translate-y-4 text-3xl font-bold text-[#16072E] md:text-4xl">
+      <h2 className="text-3xl font-bold text-[#16072E] md:text-4xl">
         Find What Your Hair Needs
       </h2>
+    </div>
 
 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
 
@@ -166,10 +141,9 @@ export default function Home() {
 
 </div>
 
-    </div>
     <div className="mt-12 text-center">
   <a
-    href="#waitlist"
+    href="#promotions"
     className="inline-block rounded-md border border-[#D8B76A] bg-[#16072E] px-10 py-4 font-semibold text-[#D8B76A]  hover:text-[#D8B76A]"
   >
     Explore Now
@@ -197,22 +171,12 @@ export default function Home() {
           Get ready for exciting offers that will be of great benefit to your hair.
         </p>
 
-        <div className="mb-8 flex flex-wrap justify-center gap-4">
-          {["Days", "Hours", "Minutes", "Seconds"].map((unit) => (
-            <div
-              key={unit}
-              className="min-w-[85px] rounded-lg bg-white px-5 py-4 text-[#16072E] shadow-md"
-            >
-              <p className="text-2xl font-bold">
-  {timeLeft[unit as keyof typeof timeLeft].toString().padStart(2, "0")}
-</p>
-              <p className="text-xs">{unit}</p>
-            </div>
-          ))}
+        <div className="mb-8">
+          <Countdown />
         </div>
 
         <a
-          href="/shop"
+          href="#waitlist"
           className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
         >
           Explore Offers
@@ -260,7 +224,7 @@ export default function Home() {
       {/* ABOUT SECTION */}
       <section
         id="about"
-        className="bg-[#F7F2E8] border-t border-[#16072E] pt-16"
+        className="bg-[#F7F2E8] border-t border-[#16072E] px-6 pt-16 md:px-16"
       >
         <div className="mx-auto max-w-5xl">
 
@@ -292,7 +256,7 @@ export default function Home() {
               </h3>
 
               <p className="leading-8 text-gray-700">
-                To provide hair care products that positively impact human health, elevate consumers' looks, influence the identity of users, and advance sustainability in the community.
+                To provide hair care products that positively impact human health, elevate consumers&apos; looks, influence the identity of users, and advance sustainability in the community.
               </p>
             </div>
 
@@ -310,7 +274,7 @@ export default function Home() {
 
           <div className="mt-12 mb-12 text-center">
             <a
-              href="/shop"
+              href="#promotions"
               className="inline-block rounded-md bg-[#D8B76A] px-8 py-4 font-semibold text-[#16072E] hover:opacity-90"
             >
               Explore Our Collection
@@ -357,7 +321,7 @@ export default function Home() {
             <ul className="space-y-3 text-sm text-white/80">
             <li>
   <a
-    href="https://wa.me/2349030635439"
+    href="https://wa.me/2349030535439"
     target="_blank"
     rel="noopener noreferrer"
     className="hover:text-[#D8B76A] transition"
