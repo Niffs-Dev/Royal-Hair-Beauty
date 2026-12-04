@@ -26,5 +26,8 @@ export const categoryImages: Record<
     { src: "/images/hair_brush.jpeg", alt: "Cushioned hair brush and mirror brush" },
     { src: "/images/tools_set.jpeg", alt: "Gold hair brush and comb gift set" },
   ],
-  naturalHairProducts: [],
+  // Placeholder until natural hair product photos are ready
+  naturalHairProducts: [
+    { src: "/images/main.jpeg", alt: "Natural hair styled in a sculpted updo" },
+  ],
 };
