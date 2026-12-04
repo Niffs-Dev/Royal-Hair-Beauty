@@ -2,6 +2,7 @@ import Image from "next/image";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import Countdown from "@/components/Countdown";
 import PromoModal from "@/components/PromoModal";
+import SocialLinks from "@/components/SocialLinks";
 import { categoryImages } from "@/lib/categories";
 
 export default function Home() {
@@ -282,6 +283,10 @@ export default function Home() {
               Discover beauty essentials designed to make
               your hair care journey special.
             </p>
+
+            <div className="mt-6">
+              <SocialLinks />
+            </div>
           </div>
 
           <div>
