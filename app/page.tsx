@@ -70,9 +70,11 @@ export default function Home() {
   />
   <div className="absolute inset-0 bg-black/60" />
 
-  <div className="relative z-10 max-w-2xl px-6 text-center text-white">
-    <p className=" mb-2 Font-[family-name:var(--font-lato)]text-xs tracking-widest text-[#16072E)">WELCOME TO ROYAL HAIR BEAUTY</p>
-    <h1 className=" font-[family-name:var(--font-playfair)] text-6xl font-bold text[#D8B76A] md:text-7xl">
+  <div className="relative z-10 max-w-2xl px-6 text-center text-white ">
+    <p className= "text-[10px] tracking-[0.15em] text-white md:text-xs[#D8B76A]">
+  WELCOME TO ROYAL HAIR BEAUTY
+</p>
+    <h1 className=" font-[family-name:var(--font-playfair)] text-6gitxl font-bold text[#D8B76A] md:text-7xl">
       Healthy hair for a regal you
     </h1>
     <p className="mt-4 font-[family-name:var(--font-lato)] text-sm text-[#4b006e]md:text-base">
