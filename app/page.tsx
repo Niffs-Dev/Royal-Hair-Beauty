@@ -74,7 +74,7 @@ export default function Home() {
     <p className= "text-[10px] tracking-[0.15em] text-white md:text-xs[#D8B76A]">
   WELCOME TO ROYAL HAIR BEAUTY
 </p>
-    <h1 className=" font-[family-name:var(--font-playfair)] text-6xl font-bold text[#D8B76A] md:text-7xl">
+    <h1 className=" font-[family-name:var(--font-playfair)] text-5xl font-bold text[#D8B76A] md:text-7xl">
       Healthy hair for a regal you
     </h1>
     <p className="mt-4 font-[family-name:var(--font-lato)] text-sm text-[#4b006e]md:text-base">
