@@ -39,7 +39,7 @@ export default function Countdown({ compact = false }: CountdownProps) {
 
   if (phase === "ended") {
     return (
-      <p className="font-semibold text-[#D8B76A]">
+      <p className="font-semibold text-brand-gold">
         Our December promo has ended. Stay tuned for the next one!
       </p>
     );
@@ -52,7 +52,7 @@ export default function Countdown({ compact = false }: CountdownProps) {
 
   return (
     <div>
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#D8B76A]">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-gold">
         {phase === "live" ? "Promo ends in" : "Promo starts in"}
       </p>
 
@@ -66,7 +66,7 @@ export default function Countdown({ compact = false }: CountdownProps) {
         {units.map((unit) => (
           <div
             key={unit}
-            className={`rounded-lg bg-white text-center text-[#16072E] shadow-md ${
+            className={`rounded-lg bg-brand-ivory text-center text-brand-purple shadow-md ${
               compact ? "px-1 py-2" : "min-w-[85px] px-5 py-4"
             }`}
           >

@@ -1,8 +1,14 @@
 @import "tailwindcss"; 
 
+@theme {
+  --color-brand-purple: #4b006e;
+  --color-brand-gold: #e8cfa0;
+  --color-brand-ivory: #f2efde;
+}
+
 :root {
-  --background: #F7F2E8;
-  --foreground: #16072E;
+  --background: var(--color-brand-ivory);
+  --foreground: var(--color-brand-purple);
 }
 
 @theme inline {
