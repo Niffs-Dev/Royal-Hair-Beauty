@@ -9,7 +9,7 @@ const lato = Lato({
 });
 
 const playfairDisplay = Playfair_Display({
-  variable: "--font-playfair-display",
+  variable: "--font-playfair",
   subsets: ["latin"],
 });
 

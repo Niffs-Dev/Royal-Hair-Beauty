@@ -15,7 +15,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-lato);
-  --font-display: var(--font-playfair-display);
+  --font-display: var(--font-playfair);
 }
 
 html {

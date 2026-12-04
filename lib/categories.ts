@@ -6,14 +6,12 @@ export type CategoryImage = {
 export const categoryImages: Record<
   | "hairCareAccessories"
   | "hairAccessories"
-  | "hairStylingProducts"
+  | "hairStylingTools"
   | "naturalHairProducts",
   CategoryImage[]
 > = {
   hairCareAccessories: [
     { src: "/images/hair_tools_set.jpeg", alt: "Purple hair tools set with brushes, combs, clips and spray bottle" },
-    { src: "/images/hair_brush.jpeg", alt: "Cushioned hair brush and mirror brush" },
-    { src: "/images/tools_set.jpeg", alt: "Gold hair brush and comb gift set" },
   ],
   hairAccessories: [
     { src: "/images/hair_bows.jpeg", alt: "Satin hair bows with heart pattern" },
@@ -24,6 +22,9 @@ export const categoryImages: Record<
     { src: "/images/head_ties_beaded.jpeg", alt: "Beaded sparkle head ties" },
     { src: "/images/star_hairclips.jpeg", alt: "Flower-shaped claw hair clips" },
   ],
-  hairStylingProducts: [],
+  hairStylingTools: [
+    { src: "/images/hair_brush.jpeg", alt: "Cushioned hair brush and mirror brush" },
+    { src: "/images/tools_set.jpeg", alt: "Gold hair brush and comb gift set" },
+  ],
   naturalHairProducts: [],
 };

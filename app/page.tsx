@@ -11,9 +11,17 @@ export default function Home() {
 
       {/* HEADER */}
       <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-6 py-5 shadow-sm md:px-12">
-        <h1 className="text-2xl font-bold text-brand-purple">
-          Royal Hair Beauty
-        </h1>
+        <div className="flex items-center gap-2">
+          <Image
+            src="/images/logo-mark.png"
+            alt="Royal Hair Beauty logo"
+            width={36}
+            height={36}
+          />
+          <p className="font-display text-xl font-semibold text-brand-purple">
+            Royal Hair Beauty
+          </p>
+        </div>
 
         <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-brand-purple">
           <a href="#home" className="transition hover:text-brand-purple/60">Home</a>
@@ -26,47 +34,123 @@ export default function Home() {
       {/* HERO SECTION */}
       <section
         id="home"
-        className="grid items-center gap-12 bg-brand-ivory px-6 py-10 md:py-14 md:grid-cols-2 md:px-16"
+        className="relative flex min-h-[550px] items-center justify-center overflow-hidden"
       >
-        <div>
-          <p className="mb-4 font-semibold uppercase tracking-[0.2em] text-brand-purple">
-            WELCOME TO ROYAL HAIR BEAUTY
+        <Image
+          src="/images/homepage.jpeg"
+          alt="Woman with healthy natural hair"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-black/60" />
+
+        <div className="relative z-10 max-w-2xl px-6 text-center text-brand-ivory">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-brand-gold md:text-xs">
+            Welcome to Royal Hair Beauty
           </p>
-
-          <h2 className="mb-6 text-4xl font-bold leading-tight text-brand-purple md:text-6xl">
-           Healthy hair<br></br>
-           for a regal you.
-          </h2>
-
-          <p className="mb-8 max-w-lg font-semibold leading-8 text-brand-purple md:text-xl">
-          Discover quality hair-care essentials and accessories designed to keep your hair healthy,
-          beautiful and well cared for.
+          <h1 className="mt-3 font-display text-5xl font-bold text-brand-gold md:text-7xl">
+            Healthy hair<br />
+            for a regal you
+          </h1>
+          <p className="mt-4 text-sm text-brand-ivory/90 md:text-base">
+            Discover quality hair-care essentials and accessories designed to keep
+            your hair healthy, beautiful and well cared for.
           </p>
-
           <a
             href="#promotions"
-            className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
+            className="mt-6 inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple transition hover:opacity-90"
           >
             Shop Now
           </a>
         </div>
-
-        <div className="relative h-[400px] w-full max-w-md mx-auto md:h-[450px]">
-  <Image
-    src="/images/main.jpeg"
-    alt="Royal Hair Beauty promotional flyer"
-    fill
-    sizes="(min-width: 768px) 28rem, 100vw"
-    className="object-contain
-    brightness-90"
-    priority
-  />
-</div>
       </section>
+
+
+      {/* PROMOTIONAL SECTION */}
+      <section
+        id="promotions"
+        className="bg-brand-purple px-6 py-20 text-center"
+      >
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+          Something Special Is Coming
+        </p>
+
+        <h2 className="mb-5 text-3xl font-bold text-brand-ivory md:text-5xl">
+          Exclusive Royal Hair Beauty Offers
+        </h2>
+
+        <p className="mx-auto mb-8 max-w-xl leading-7 text-brand-ivory">
+          Get ready for exciting offers that will be of great benefit to your hair.
+        </p>
+
+        <div className="mb-8">
+          <Countdown />
+        </div>
+
+        <a
+          href="#waitlist"
+          className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
+        >
+          Explore Offers
+        </a>
+      </section>
+
+
+      {/* ABOUT SECTION */}
+      <section
+        id="about"
+        className="bg-brand-ivory border-t border-brand-purple px-6 pt-16 md:px-16"
+      >
+        <div className="mx-auto max-w-5xl">
+
+          <div className="mb-12 text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-brand-purple/70">
+              Get to Know Us
+            </p>
+
+            <h2 className="text-3xl font-bold text-brand-purple md:text-5xl">
+              About Royal Hair Beauty
+            </h2>
+          </div>
+
+          <div className="mx-auto max-w-3xl space-y-5 text-center text-base leading-7 text-gray-700 md:text-lg md:leading-8">
+            <p className="font-display text-xl italic text-brand-purple md:text-2xl">
+              What you sow with intentional care, you reap in regal beauty!
+            </p>
+            <p>
+              You know every seed has the potential to become a beautiful tree, but its beauty is only realised when it is properly nurtured. Without the right nourishment, even the greatest potential may struggle to flourish.
+              At Royal Hair Beauty, we see hair the same way.
+            </p>
+            <p>
+              Beyond its appearance, hair is an expression of identity, confidence, and security. This inspires our commitment to creating quality hair-care products, accessories, and extensions that promote healthy hair, celebrate beauty, and make proper hair care accessible.
+            </p>
+            <p>
+              Beyond products, we are passionate about empowering people through useful information and training while embracing innovation, sustainability, and responsibility. Ultimately, our purpose is to nurture more than hair; it is to build confidence, celebrate uniqueness in individuality, and make a positive difference in our community.
+            </p>
+            <p>
+              Healthy hair care for a regal you is very much possible with Royal Hair Beauty.
+            </p>
+          </div>
+
+          <div className="mt-12 mb-12 text-center">
+            <a
+              href="#promotions"
+              className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
+            >
+              Explore Our Collection
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+
     {/*CATEGORIES SECTION */}
 <section
   id="categories"
-  className="bg-brand-ivory border-t-2 border-brand-gold px-6 py-20 md:px-16"
+  className="bg-brand-ivory border-t-2 border-brand-purple px-6 py-20 md:px-16"
 >
   <div className="mx-auto max-w-7xl">
     <div className="mb-10 text-center">
@@ -109,13 +193,13 @@ export default function Home() {
 
   {/* Category 3 */}
   <div className="overflow-hidden rounded-xl border border-brand-gold">
-    <CategoryCarousel images={categoryImages.hairStylingProducts} />
+    <CategoryCarousel images={categoryImages.hairStylingTools} startDelay={1000} />
     <div className="p-5">
       <h3 className="text-lg font-bold text-brand-purple">
-        Hair Styling Products
+        Hair Styling Tools
       </h3>
       <p className="mt-2 text-sm text-gray-600">
-        Products for effortless hair styling.
+        Tools for effortless hair styling.
       </p>
     </div>
   </div>
@@ -147,40 +231,9 @@ export default function Home() {
 </section>
 
 
-
-      {/* PROMOTIONAL SECTION */}
-      <section
-        id="promotions"
-        className="bg-brand-purple px-6 py-20 text-center"
-      >
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
-          Something Special Is Coming
-        </p>
-
-        <h2 className="mb-5 text-3xl font-bold text-brand-ivory md:text-5xl">
-          Exclusive Royal Hair Beauty Offers
-        </h2>
-
-        <p className="mx-auto mb-8 max-w-xl leading-7 text-brand-ivory">
-          Get ready for exciting offers that will be of great benefit to your hair.
-        </p>
-
-        <div className="mb-8">
-          <Countdown />
-        </div>
-
-        <a
-          href="#waitlist"
-          className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
-        >
-          Explore Offers
-        </a>
-      </section>
-
-
       {/* WAITLIST SECTION */}
       <section id="waitlist"
-      className="bg-brand-ivory px-6 py-20 text-center">
+      className="bg-brand-ivory border-t-2 border-brand-gold px-6 py-20 text-center md:px-16">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-brand-purple/70">
           Stay Connected
         </p>
@@ -212,70 +265,6 @@ export default function Home() {
         <p className="mt-4 text-sm text-gray-500">
           Your Hair journey deserves something special.
         </p>
-      </section>
-
-
-      {/* ABOUT SECTION */}
-      <section
-        id="about"
-        className="bg-brand-ivory border-t border-brand-purple px-6 pt-16 md:px-16"
-      >
-        <div className="mx-auto max-w-5xl">
-
-          <div className="mb-12 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-brand-purple/70">
-              Get to Know Us
-            </p>
-
-            <h2 className="text-3xl font-bold text-brand-purple md:text-5xl">
-              About Royal Hair Beauty
-            </h2>
-          </div>
-
-          <div className="mb-12 text-center">
-            <h3 className="mb-4 text-2xl font-semibold text-brand-purple">
-              Our Story
-            </h3>
-
-            <p className="mx-auto max-w-3xl text-base md:text-lg lg:text-xl leading-7 md:leading-8 text-gray-700">
-              At Royal Hair Beauty, we bring beauty and hair care together through quality products and professional hairstyling services. From caring for your hair to creating beautiful styles, we make every experience feel special and regal.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2">
-
-            <div className="rounded-2xl border border-brand-gold bg-white/80 p-8">
-              <h3 className="mb-4 text-2xl font-semibold text-brand-purple">
-                Our Vision
-              </h3>
-
-              <p className="leading-8 text-gray-700">
-                To provide hair care products that positively impact human health, elevate consumers&apos; looks, influence the identity of users, and advance sustainability in the community.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-brand-gold bg-white/80 p-8">
-              <h3 className="mb-4 text-2xl font-semibold text-brand-purple">
-                Our Mission
-              </h3>
-
-              <p className="leading-8 text-gray-700">
-                 To foster healthiness and innovation through the production of haircare products and accessories , provisions of useful information, providing training and fostering accessibility and royalty in operation.
-              </p>
-            </div>
-
-          </div>
-
-          <div className="mt-12 mb-12 text-center">
-            <a
-              href="#promotions"
-              className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
-            >
-              Explore Our Collection
-            </a>
-          </div>
-
-        </div>
       </section>
 
 
