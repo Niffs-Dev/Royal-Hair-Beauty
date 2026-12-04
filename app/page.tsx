@@ -39,7 +39,7 @@ export default function Home() {
   <Image
     src="/images/logo.jpeg"
     alt="Royal Hair Beauty logo"
-    width={25}
+    width={30}
     height={30}
     className="object-contain"
   />
