@@ -8,7 +8,8 @@
  * This script replies with:    { result: "added" | "duplicate" | "error", error? }
  */
 
-const SHEET_NAME = "Waitlist";
+// Name of the tab (not the file) that signups are written to. It's created if missing.
+const SHEET_NAME = "Royal Hair Beauty Waitlist";
 const HEADERS = ["Timestamp", "Email", "Source"];
 const EMAIL_PATTERN =
   /^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/;

@@ -14,8 +14,10 @@ server, never to visitors' browsers.
 
 1. Sign in to the brand's Google account and create a new Google Sheet, for
    example "Royal Hair Beauty Waitlist".
-2. You don't need to add any columns. The script creates a **Waitlist** tab
-   with `Timestamp | Email | Source` headers on the first signup.
+2. You don't need to add any columns. On the first signup, the script creates
+   a **Royal Hair Beauty Waitlist** tab with `Timestamp | Email | Source`
+   headers. To use a different tab, change `SHEET_NAME` in the script; it's
+   the tab name, not the file name.
 
 ## 2. Add the script
 
