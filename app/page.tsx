@@ -3,6 +3,7 @@ import CategoryCarousel from "@/components/CategoryCarousel";
 import Countdown from "@/components/Countdown";
 import PromoModal from "@/components/PromoModal";
 import SocialLinks from "@/components/SocialLinks";
+import WaitlistForm from "@/components/WaitlistForm";
 import { categoryImages } from "@/lib/categories";
 
 export default function Home() {
@@ -248,20 +249,7 @@ export default function Home() {
           offers and everything happening at Royal Hair Beauty.
         </p>
 
-        <form className="mx-auto flex max-w-xl flex-col items-center gap-4">
-          <input
-            type="email"
-            placeholder="Enter your email address"
-            required
-            className="min-w-0 flex-1 rounded-md border border-brand-purple/30 bg-white px-5 py-4 text-gray-800 outline-none focus:ring-2 focus:ring-brand-purple/40"
-          />
-
-          <button
-            type="submit"
-            className="w-full sm:w-auto rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:bg-brand-gold hover:text-brand-purple">
-            Join Waitlist
-          </button>
-        </form>
+        <WaitlistForm source="waitlist-section" />
 
         <p className="mt-4 text-sm text-gray-500">
           Your Hair journey deserves something special.
