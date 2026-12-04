@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import ThankYouDialog from "@/components/ThankYouDialog";
 import {
   joinWaitlist,
   type WaitlistSource,
@@ -23,16 +24,19 @@ export default function WaitlistForm({
 
   if (state.status === "success") {
     return (
-      <p
-        role="status"
-        className={`mx-auto max-w-xl rounded-md border px-5 py-4 font-semibold ${
-          dark
-            ? "border-brand-gold/50 text-brand-gold"
-            : "border-brand-purple/20 bg-white text-brand-purple"
-        }`}
-      >
-        {state.message}
-      </p>
+      <>
+        <ThankYouDialog alreadySubscribed={state.alreadySubscribed} />
+        <p
+          role="status"
+          className={`mx-auto max-w-xl rounded-md border px-5 py-4 font-semibold ${
+            dark
+              ? "border-brand-gold/50 text-brand-gold"
+              : "border-brand-purple/20 bg-white text-brand-purple"
+          }`}
+        >
+          {state.message}
+        </p>
+      </>
     );
   }
 

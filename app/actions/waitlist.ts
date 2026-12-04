@@ -7,6 +7,7 @@ export type WaitlistState = {
   message: string;
   // Echoed back on errors so the form can keep what the visitor typed.
   email?: string;
+  alreadySubscribed?: boolean;
 };
 
 // Must start with a letter or digit so a sheet can never read it as a formula.
@@ -56,7 +57,11 @@ export async function joinWaitlist(
       return { status: "success", message: "You're on the list! We'll be in touch soon." };
     }
     if (data.result === "duplicate") {
-      return { status: "success", message: "You're already on the list. We'll be in touch soon." };
+      return {
+        status: "success",
+        message: "You're already on the list. We'll be in touch soon.",
+        alreadySubscribed: true,
+      };
     }
 
     console.error("Waitlist sheet rejected the signup:", data.error ?? data);
