@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type MouseEvent } from "react";
 import Countdown from "@/components/Countdown";
+import WaitlistForm from "@/components/WaitlistForm";
 import { getPromoPhase, promo } from "@/lib/promo";
 
 const SEEN_KEY = "rhb-promo-modal-seen";
@@ -34,21 +35,6 @@ export default function PromoModal() {
 
   const handleBackdropClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) close();
-  };
-
-  const handleJoinWaitlist = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    close();
-
-    // Wait a frame so the page scroll lock is released first; otherwise the
-    // overflow change cancels the smooth scroll.
-    requestAnimationFrame(() => {
-      const section = document.getElementById("waitlist");
-      section?.scrollIntoView({ behavior: "smooth" });
-      section
-        ?.querySelector<HTMLInputElement>('input[type="email"]')
-        ?.focus({ preventScroll: true });
-    });
   };
 
   return (
@@ -129,16 +115,12 @@ export default function PromoModal() {
           </p>
 
           <div>
-            <a
-              href="#waitlist"
-              onClick={handleJoinWaitlist}
-              className="inline-block w-full rounded-md bg-brand-gold px-8 py-3.5 text-center font-semibold text-brand-purple transition hover:opacity-90"
-            >
-              Join the Waitlist
-            </a>
-            <p className="mt-2 text-center text-xs text-brand-ivory/70">
-              Be the first to know when the promo goes live. Orders &amp;
-              enquiries on WhatsApp:{" "}
+            <p className="mb-3 text-sm font-semibold">
+              Be the first to know when the promo goes live.
+            </p>
+            <WaitlistForm source="promo-modal" variant="dark" />
+            <p className="mt-2 text-xs text-brand-ivory/70">
+              Orders &amp; enquiries on WhatsApp:{" "}
               <a
                 href={promo.whatsappUrl}
                 target="_blank"
