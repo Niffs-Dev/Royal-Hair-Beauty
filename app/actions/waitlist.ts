@@ -62,7 +62,7 @@ export async function joinWaitlist(
   // fallbacks and rotate WAITLIST_SECRET in the Apps Script project.
   const url =
     process.env.WAITLIST_SHEET_URL ||
-    "https://script.google.com/macros/s/AKfycbxsx7n-x_03R8TBFWFKUovwaxIy95L6AiGXKw_JKMeDe7Vaz27B4-kAUYyfeU5ZByd6Hg/exec";
+    "https://script.google.com/macros/s/AKfycbwTFcBkAyLOh14RKm9MFlyDDaXbZh7-0dSQuhlOhp-IAG2oQI-34cDHRd7dQVl2sz-84A/exec";
   const secret =
     process.env.WAITLIST_SHEET_SECRET ||
     "eb41dc155145f4e3698ad5cb81f617d922709eb62dc5f5cacb2c1254d4f9f592";
