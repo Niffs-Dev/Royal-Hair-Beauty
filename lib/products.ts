@@ -64,11 +64,11 @@ export const products: Product[] = [
     alt: "Purple hair tools set with brushes, combs, clips and spray bottle",
   },
   {
-    id: "comb-set",
-    name: "Comb Set",
+    id: "hair-combs-set",
+    name: "Hair Combs Set",
     category: "hairCareAccessories",
-    image: "/images/comb_set.jpeg",
-    alt: "Black comb set with wide-tooth, hook and parting combs",
+    image: "/images/hair_comb_set_new.jpeg",
+    alt: "Set of ten black combs including tail, pick, wide-tooth and fine-tooth combs",
   },
   {
     id: "lilac-hair-tool-kit",
@@ -78,11 +78,18 @@ export const products: Product[] = [
     alt: "Lilac hair tool kit with spray bottle, detangling brush and scalp massager",
   },
   {
-    id: "black-hair-tools-set",
-    name: "Black Hair Tools Set",
+    id: "hair-kits-set-clip-scrunchie",
+    name: "Hair Kits Set with Clip & Scrunchie",
     category: "hairCareAccessories",
-    image: "/images/hair_tools_set_black.jpeg",
-    alt: "Black hair tools set with combs, spray bottle, applicator bottle and scrunchie",
+    image: "/images/hair_kits_set_new.jpeg",
+    alt: "Black hair kit with brush, four combs, spray and applicator bottles, flower claw clip and satin scrunchie",
+  },
+  {
+    id: "hair-kits-set",
+    name: "Hair Kits Set",
+    category: "hairCareAccessories",
+    image: "/images/hair_kits_set_second_new.jpeg",
+    alt: "Black hair kit with detangling brush, four combs, spray bottle and applicator bottle",
   },
   {
     id: "black-hair-tool-kit",
