@@ -7,11 +7,12 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import WaitlistForm from "@/components/WaitlistForm";
 import { categoryImages } from "@/lib/categories";
+import { promo } from "@/lib/promo";
 
 export default function Home() {
   return (
     <main className="min-h-screen">
-      <PromoModal />
+      {promo.enabled && <PromoModal />}
 
       <SiteHeader />
 
@@ -54,33 +55,35 @@ export default function Home() {
 
 
       {/* PROMOTIONAL SECTION */}
-      <section
-        id="promotions"
-        className="bg-brand-purple px-6 py-20 text-center"
-      >
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
-          Something Special Is Coming
-        </p>
-
-        <h2 className="mb-5 text-3xl font-bold text-brand-ivory md:text-5xl">
-          Exclusive Royal Hair Beauty Offers
-        </h2>
-
-        <p className="mx-auto mb-8 max-w-xl leading-7 text-brand-ivory">
-          Get ready for exciting offers that will be of great benefit to your hair.
-        </p>
-
-        <div className="mb-8">
-          <Countdown />
-        </div>
-
-        <Link
-          href="/products"
-          className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
+      {promo.enabled && (
+        <section
+          id="promotions"
+          className="bg-brand-purple px-6 py-20 text-center"
         >
-          Explore Offers
-        </Link>
-      </section>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-brand-gold">
+            Something Special Is Coming
+          </p>
+
+          <h2 className="mb-5 text-3xl font-bold text-brand-ivory md:text-5xl">
+            Exclusive Royal Hair Beauty Offers
+          </h2>
+
+          <p className="mx-auto mb-8 max-w-xl leading-7 text-brand-ivory">
+            Get ready for exciting offers that will be of great benefit to your hair.
+          </p>
+
+          <div className="mb-8">
+            <Countdown />
+          </div>
+
+          <Link
+            href="/products"
+            className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
+          >
+            Explore Offers
+          </Link>
+        </section>
+      )}
 
 
       {/* ABOUT SECTION */}
@@ -217,27 +220,29 @@ export default function Home() {
 
 
       {/* WAITLIST SECTION */}
-      <section id="waitlist"
-      className="bg-brand-ivory border-t-2 border-brand-gold px-6 py-20 text-center md:px-16">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-brand-purple/70">
-          Stay Connected
-        </p>
+      {promo.enabled && (
+        <section id="waitlist"
+        className="bg-brand-ivory border-t-2 border-brand-gold px-6 py-20 text-center md:px-16">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-brand-purple/70">
+            Stay Connected
+          </p>
 
-        <h2 className="mb-5 text-3xl font-bold text-brand-purple md:text-5xl">
-          Join the Royal Hair Beauty Family
-        </h2>
+          <h2 className="mb-5 text-3xl font-bold text-brand-purple md:text-5xl">
+            Join the Royal Hair Beauty Family
+          </h2>
 
-        <p className="mx-auto mb-8 max-w-xl leading-7 text-gray-600">
-          Be the first to know about new arrivals, exclusive
-          offers and everything happening at Royal Hair Beauty.
-        </p>
+          <p className="mx-auto mb-8 max-w-xl leading-7 text-gray-600">
+            Be the first to know about new arrivals, exclusive
+            offers and everything happening at Royal Hair Beauty.
+          </p>
 
-        <WaitlistForm source="waitlist-section" />
+          <WaitlistForm source="waitlist-section" />
 
-        <p className="mt-4 text-sm text-gray-500">
-          Your Hair journey deserves something special.
-        </p>
-      </section>
+          <p className="mt-4 text-sm text-gray-500">
+            Your Hair journey deserves something special.
+          </p>
+        </section>
+      )}
 
 
       <SiteFooter />
