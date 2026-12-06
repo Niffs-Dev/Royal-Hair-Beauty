@@ -16,6 +16,7 @@ export const categoryImages: Record<
     { src: "/images/hair_tool_kit_purple.jpeg", alt: "Lilac hair tool kit with spray bottle, detangling brush and scalp massager" },
     { src: "/images/hair_tools_set_black.jpeg", alt: "Black hair tools set with combs, spray bottle, applicator bottle and scrunchie" },
     { src: "/images/hair_tool_kit_black.jpeg", alt: "Black hair tool kit with spray bottle, brush, combs and scalp massager" },
+    { src: "/images/spray_bottles.jpeg", alt: "Three clear plastic spray bottles with black trigger nozzles" },
   ],
   hairAccessories: [
     { src: "/images/hair_bows.jpeg", alt: "Satin hair bows with heart pattern" },
@@ -26,6 +27,7 @@ export const categoryImages: Record<
     { src: "/images/bows.jpeg", alt: "Textured hair bows in assorted colours" },
     { src: "/images/head_ties_beaded.jpeg", alt: "Beaded sparkle head ties" },
     { src: "/images/star_hairclips.jpeg", alt: "Flower-shaped claw hair clips" },
+    { src: "/images/hair_pins.jpeg", alt: "Black and gold hair pins set with jewelled, floral and heart designs" },
   ],
   hairStylingTools: [
     { src: "/images/hair_brush.jpeg", alt: "Cushioned hair brush and mirror brush" },
