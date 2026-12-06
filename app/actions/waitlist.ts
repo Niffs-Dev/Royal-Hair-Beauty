@@ -34,8 +34,15 @@ export async function joinWaitlist(
     return { status: "error", message: "Please enter a valid email address.", email };
   }
 
-  const url = process.env.WAITLIST_SHEET_URL;
-  const secret = process.env.WAITLIST_SHEET_SECRET;
+  // TEMPORARY: hardcoded fallbacks so testing isn't blocked until the env vars
+  // are set in Vercel. This repo is public, so once they are set, remove these
+  // fallbacks and rotate WAITLIST_SECRET in the Apps Script project.
+  const url =
+    process.env.WAITLIST_SHEET_URL ||
+    "https://script.google.com/macros/s/AKfycbxsx7n-x_03R8TBFWFKUovwaxIy95L6AiGXKw_JKMeDe7Vaz27B4-kAUYyfeU5ZByd6Hg/exec";
+  const secret =
+    process.env.WAITLIST_SHEET_SECRET ||
+    "eb41dc155145f4e3698ad5cb81f617d922709eb62dc5f5cacb2c1254d4f9f592";
 
   if (!url || !secret) {
     console.error("Waitlist is not configured: set WAITLIST_SHEET_URL and WAITLIST_SHEET_SECRET.");
