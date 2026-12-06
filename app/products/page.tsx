@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { getProductsByCategory, productCategories } from "@/lib/products";
+import { promo } from "@/lib/promo";
 
 export const metadata: Metadata = {
   title: "Our Products | Royal Hair Beauty",
@@ -26,11 +27,15 @@ export default function ProductsPage() {
         <h1 className="mb-5 font-display text-4xl font-bold text-brand-ivory md:text-5xl">
           Our Products
         </h1>
-        <p className="mx-auto mb-8 max-w-xl leading-7 text-brand-ivory/90">
+        <p className="mx-auto max-w-xl leading-7 text-brand-ivory/90">
           Online ordering is coming soon. In the meantime, tap any product to
           ask us about it on WhatsApp.
         </p>
-        <Countdown />
+        {promo.enabled && (
+          <div className="mt-8">
+            <Countdown />
+          </div>
+        )}
       </section>
 
       {/* CATEGORY LINKS */}
@@ -99,17 +104,19 @@ export default function ProductsPage() {
       </div>
 
       {/* WAITLIST PROMPT */}
-      <section className="border-t-2 border-brand-gold bg-brand-ivory px-6 py-16 text-center">
-        <h2 className="mb-4 text-2xl font-bold text-brand-purple md:text-3xl">
-          Be the first to know about new arrivals
-        </h2>
-        <Link
-          href="/#waitlist"
-          className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
-        >
-          Join the Waitlist
-        </Link>
-      </section>
+      {promo.enabled && (
+        <section className="border-t-2 border-brand-gold bg-brand-ivory px-6 py-16 text-center">
+          <h2 className="mb-4 text-2xl font-bold text-brand-purple md:text-3xl">
+            Be the first to know about new arrivals
+          </h2>
+          <Link
+            href="/#waitlist"
+            className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
+          >
+            Join the Waitlist
+          </Link>
+        </section>
+      )}
 
       <SiteFooter />
     </main>
