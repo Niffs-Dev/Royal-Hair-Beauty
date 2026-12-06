@@ -1,8 +1,8 @@
 export const promo = {
-  // On hold: set to true to show the promo modal, countdowns and waitlist again.
-  enabled: false,
+  // Set to false to hide the promo modal, countdowns and waitlist (e.g. while the promo is on hold).
+  enabled: true,
   title: "December Promo Sales",
-  startsAt: "2026-12-14T00:00:00+01:00",
+  startsAt: "2026-12-14T09:00:00+01:00",
   endsAt: "2027-01-02T23:59:59+01:00",
   dateRange: "14th December – 2nd January",
   discount: "10%",
