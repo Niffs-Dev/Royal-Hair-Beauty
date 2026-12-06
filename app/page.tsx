@@ -39,8 +39,8 @@ export default function Home() {
         className="relative flex min-h-[550px] items-center justify-center overflow-hidden"
       >
         <Image
-          src="/images/homepage.jpeg"
-          alt="Woman with healthy natural hair"
+          src="/images/hero_image.jpeg"
+          alt="Smiling woman with a full natural afro and gold hoop earrings"
           fill
           priority
           sizes="100vw"
