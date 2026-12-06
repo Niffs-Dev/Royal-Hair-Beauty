@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import Countdown from "@/components/Countdown";
 import PromoModal from "@/components/PromoModal";
-import SocialLinks from "@/components/SocialLinks";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import WaitlistForm from "@/components/WaitlistForm";
 import { categoryImages } from "@/lib/categories";
 
@@ -11,26 +13,7 @@ export default function Home() {
     <main className="min-h-screen">
       <PromoModal />
 
-      {/* HEADER */}
-      <header className="flex flex-wrap items-center justify-between gap-4 bg-white px-6 py-5 shadow-sm md:px-12">
-        <div className="flex items-center gap-2">
-          <Image
-            src="/images/logo-mark.png"
-            alt="Royal Hair Beauty logo"
-            width={36}
-            height={36}
-          />
-          <p className="font-display text-xl font-semibold text-brand-purple">
-            Royal Hair Beauty
-          </p>
-        </div>
-
-        <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-brand-purple">
-          <a href="#home" className="transition hover:text-brand-purple/60">Home</a>
-          <a href="#promotions" className="transition hover:text-brand-purple/60">Shop</a>
-          <a href="#about" className="transition hover:text-brand-purple/60">About Us</a>
-        </nav>
-      </header>
+      <SiteHeader />
 
 
       {/* HERO SECTION */}
@@ -60,12 +43,12 @@ export default function Home() {
             Discover quality hair-care essentials and accessories designed to keep
             your hair healthy, beautiful and well cared for.
           </p>
-          <a
-            href="#promotions"
+          <Link
+            href="/products"
             className="mt-6 inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple transition hover:opacity-90"
           >
             Shop Now
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -91,12 +74,12 @@ export default function Home() {
           <Countdown />
         </div>
 
-        <a
-          href="#waitlist"
+        <Link
+          href="/products"
           className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
         >
           Explore Offers
-        </a>
+        </Link>
       </section>
 
 
@@ -137,12 +120,12 @@ export default function Home() {
           </div>
 
           <div className="mt-12 mb-12 text-center">
-            <a
-              href="#promotions"
+            <Link
+              href="/products"
               className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
             >
               Explore Our Collection
-            </a>
+            </Link>
           </div>
 
         </div>
@@ -222,12 +205,12 @@ export default function Home() {
 </div>
 
     <div className="mt-12 text-center">
-  <a
-    href="#promotions"
+  <Link
+    href="/products"
     className="inline-block rounded-md border border-brand-gold bg-brand-purple px-10 py-4 font-semibold text-brand-gold transition hover:bg-brand-gold hover:text-brand-purple"
   >
     Explore Now
-  </a>
+  </Link>
 </div>
   </div>
 </section>
@@ -257,68 +240,7 @@ export default function Home() {
       </section>
 
 
-      {/* FOOTER */}
-      <footer className="bg-brand-purple px-6 py-14 text-brand-ivory md:px-12">
-
-        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
-
-          <div>
-            <h2 className="mb-4 text-2xl font-bold text-brand-gold">
-              Royal Hair Beauty
-            </h2>
-
-            <p className="max-w-sm text-sm leading-7 text-brand-ivory/80">
-              Discover beauty essentials designed to make
-              your hair care journey special.
-            </p>
-
-            <div className="mt-6">
-              <SocialLinks />
-            </div>
-          </div>
-
-          <div>
-            <h3 className="mb-4 text-lg font-semibold text-brand-gold">
-              Quick Links
-            </h3>
-
-            <ul className="space-y-3 text-sm text-brand-ivory/80">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#waitlist">Shop</a></li>
-              <li><a href="#about">About Us</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-4 text-lg font-semibold text-brand-gold">
-              Customer Care
-            </h3>
-
-            <ul className="space-y-3 text-sm text-brand-ivory/80">
-            <li>
-  <a
-    href="https://wa.me/2349030535439"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="hover:text-brand-gold transition"
-  >
-    Contact Us
-  </a>
-</li>
-              <li>Delivery Information</li>
-              <li>Terms and Conditions</li>
-            </ul>
-          </div>
-
-        </div>
-
-        <div className="mx-auto mt-12 max-w-6xl border-t border-brand-ivory/20 pt-6 text-center">
-          <p className="text-sm text-brand-ivory/70">
-            © 2026 Royal Hair Beauty. All rights reserved.
-          </p>
-        </div>
-
-      </footer>
+      <SiteFooter />
 
     </main>
   );
