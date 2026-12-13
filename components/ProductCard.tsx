@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CategoryCarousel from "@/components/CategoryCarousel";
 import { formatPrice, type Product } from "@/lib/products";
 import { promo } from "@/lib/promo";
 
@@ -9,15 +10,21 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-brand-gold bg-white">
-      <div className="relative aspect-square bg-brand-ivory">
-        <Image
-          src={product.image}
-          alt={product.alt}
-          fill
-          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-          className="object-cover"
+      {product.moreImages?.length ? (
+        <CategoryCarousel
+          images={[product, ...product.moreImages].map(({ image, alt }) => ({ src: image, alt }))}
         />
-      </div>
+      ) : (
+        <div className="relative aspect-square bg-brand-ivory">
+          <Image
+            src={product.image}
+            alt={product.alt}
+            fill
+            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            className="object-cover"
+          />
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col gap-1 p-4">
         <h3 className="font-semibold text-brand-purple">{product.name}</h3>
