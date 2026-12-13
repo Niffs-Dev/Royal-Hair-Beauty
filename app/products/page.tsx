@@ -28,8 +28,8 @@ export default function ProductsPage() {
           Our Products
         </h1>
         <p className="mx-auto max-w-xl leading-7 text-brand-ivory/90">
-          Online ordering is coming soon. In the meantime, tap any product to
-          ask us about it on WhatsApp.
+          Tap a product to view it and order from our online store, or ask
+          us about it on WhatsApp.
         </p>
         {promo.enabled && (
           <div className="mt-8">

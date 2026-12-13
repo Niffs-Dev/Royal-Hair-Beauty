@@ -7,7 +7,9 @@ export type CategoryImage = {
 
 // Homepage carousel photos come from the product list in lib/products.ts.
 function imagesFor(category: ProductCategoryId): CategoryImage[] {
-  return getProductsByCategory(category).map(({ image, alt }) => ({ src: image, alt }));
+  return getProductsByCategory(category).flatMap((product) =>
+    [product, ...(product.moreImages ?? [])].map(({ image, alt }) => ({ src: image, alt }))
+  );
 }
 
 export const categoryImages: Record<ProductCategoryId, CategoryImage[]> = {
