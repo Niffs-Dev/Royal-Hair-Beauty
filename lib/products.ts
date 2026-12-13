@@ -106,6 +106,20 @@ export const products: Product[] = [
     image: "/images/reversible_hair_bonnet.jpeg",
     alt: "Black reversible satin hair bonnet with ruffled edge, shown on two mannequins",
     shopUrl: `${STORE_URL}cmxmdzk5f000008jsy9eqjdfg`,
+    moreImages: [
+      {
+        image: "/images/reversible_hair_bonnet_brown.jpeg",
+        alt: "Brown reversible satin hair bonnet with cream-trimmed ruffle, shown on two mannequins",
+      },
+      {
+        image: "/images/reversible_hair_bonnets_purple.jpeg",
+        alt: "Purple reversible satin hair bonnet, shown on two mannequins",
+      },
+      {
+        image: "/images/reversible_hair_bonnets_with_model.jpeg",
+        alt: "Smiling woman wearing a purple reversible satin hair bonnet",
+      },
+    ],
   },
   {
     id: "black-hair-tool-kit",
@@ -213,6 +227,26 @@ export const products: Product[] = [
       {
         image: "/images/orange_hair_adornment.jpeg",
         alt: "Orange satin hair adornment set with scrunchies, pearl-trimmed bows and a rose hair tie",
+      },
+    ],
+  },
+  {
+    id: "satin-pearl-hair-bows",
+    name: "Satin Pearl Hair Bows (Set of 2)",
+    category: "hairAccessories",
+    image: "/images/hair_bows_new.jpeg",
+    alt: "Black and brown satin hair bows with pearl-studded tails",
+  },
+  {
+    id: "medium-satin-scrunchies",
+    name: "Medium Satin Scrunchies",
+    category: "hairAccessories",
+    image: "/images/satin_hair_scrunchies.jpeg",
+    alt: "Satin scrunchies in cream, brown, purple, peach, lilac and black",
+    moreImages: [
+      {
+        image: "/images/satin_hair_scrunchies_brown.jpeg",
+        alt: "Two brown satin scrunchies",
       },
     ],
   },
