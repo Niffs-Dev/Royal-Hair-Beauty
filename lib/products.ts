@@ -105,6 +105,7 @@ export const products: Product[] = [
     category: "hairCareAccessories",
     image: "/images/reversible_hair_bonnet.jpeg",
     alt: "Black reversible satin hair bonnet with ruffled edge, shown on two mannequins",
+    shopUrl: `${STORE_URL}cmxmdzk5f000008jsy9eqjdfg`,
   },
   {
     id: "black-hair-tool-kit",
@@ -194,6 +195,7 @@ export const products: Product[] = [
     category: "hairAccessories",
     image: "/images/roses_hair_scrunchies.jpeg",
     alt: "Satin scrunchies with rosebud ties in purple, peach, black, cream, brown and lilac",
+    shopUrl: `${STORE_URL}cmxmdzmtj000208js276wnjsm`,
     moreImages: [
       {
         image: "/images/roses_hair_scrunchies_2.jpeg",
