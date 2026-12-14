@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { STORE_URL } from "@/lib/store";
 
 export default function SiteHeader() {
   return (
@@ -18,7 +19,7 @@ export default function SiteHeader() {
 
       <nav className="flex flex-wrap items-center gap-6 text-sm font-medium text-brand-purple">
         <Link href="/#home" className="transition hover:text-brand-purple/60">Home</Link>
-        <Link href="/products" className="transition hover:text-brand-purple/60">Shop</Link>
+        <Link href={STORE_URL} className="transition hover:text-brand-purple/60">Shop</Link>
         <Link href="/#about" className="transition hover:text-brand-purple/60">About Us</Link>
       </nav>
     </header>
