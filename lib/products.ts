@@ -16,6 +16,7 @@ export type Product = {
 };
 
 // The homepage carousels show the products that are on the online store.
+// Each kind of bonnet is in a different carousel, so no carousel shows them all.
 // Prices, stock and descriptions live on the store only.
 // Order within each category is also the order of the homepage carousels.
 export const products: Product[] = [
@@ -49,25 +50,11 @@ export const products: Product[] = [
     alt: "Black hair kit with detangling brush, four combs, spray bottle and applicator bottle",
   },
   {
-    id: "reversible-hair-bonnet",
-    name: "Reversible Hair Bonnet",
+    id: "royal-customised-bonnet",
+    name: "Royal Customised Bonnet",
     category: "hairCareAccessories",
     image: "/images/reversible_hair_bonnet.jpeg",
-    alt: "Black reversible satin hair bonnet with ruffled edge, shown on two mannequins",
-    moreImages: [
-      {
-        image: "/images/reversible_hair_bonnet_brown.jpeg",
-        alt: "Brown reversible satin hair bonnet with cream-trimmed ruffle, shown on two mannequins",
-      },
-      {
-        image: "/images/reversible_hair_bonnets_purple.jpeg",
-        alt: "Purple reversible satin hair bonnet, shown on two mannequins",
-      },
-      {
-        image: "/images/reversible_hair_bonnets_with_model.jpeg",
-        alt: "Smiling woman wearing a purple reversible satin hair bonnet",
-      },
-    ],
+    alt: "Black satin hair bonnet with ruffled edge, shown on two mannequins",
   },
   {
     id: "black-hair-tool-kit",
@@ -105,6 +92,13 @@ export const products: Product[] = [
     category: "hairAccessories",
     image: "/images/hair_clips.jpeg",
     alt: "Assorted decorative hair clips",
+  },
+  {
+    id: "ruffled-reversible-bonnet",
+    name: "Ruffled Reversible Bonnet",
+    category: "hairAccessories",
+    image: "/images/reversible_hair_bonnet_brown.jpeg",
+    alt: "Brown reversible satin hair bonnet with cream-trimmed ruffle, shown on two mannequins",
   },
   {
     id: "hair-accessories-set",
@@ -206,6 +200,19 @@ export const products: Product[] = [
     category: "hairStylingTools",
     image: "/images/tools_set.jpeg",
     alt: "Gold hair brush and comb gift set",
+  },
+  {
+    id: "reversible-hair-bonnet",
+    name: "Reversible Hair Bonnet",
+    category: "hairStylingTools",
+    image: "/images/reversible_hair_bonnets_purple.jpeg",
+    alt: "Purple reversible satin hair bonnet, shown on two mannequins",
+    moreImages: [
+      {
+        image: "/images/reversible_hair_bonnets_with_model.jpeg",
+        alt: "Smiling woman wearing a purple reversible satin hair bonnet",
+      },
+    ],
   },
 ];
 
