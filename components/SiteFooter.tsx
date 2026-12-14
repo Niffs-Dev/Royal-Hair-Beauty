@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { STORE_URL } from "@/lib/store";
 import SocialLinks from "@/components/SocialLinks";
 
 export default function SiteFooter() {
@@ -29,7 +30,7 @@ export default function SiteFooter() {
 
           <ul className="space-y-3 text-sm text-brand-ivory/80">
             <li><Link href="/#home">Home</Link></li>
-            <li><Link href="/products">Shop</Link></li>
+            <li><Link href={STORE_URL}>Shop</Link></li>
             <li><Link href="/#about">About Us</Link></li>
           </ul>
         </div>

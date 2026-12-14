@@ -8,6 +8,7 @@ import SiteHeader from "@/components/SiteHeader";
 import WaitlistForm from "@/components/WaitlistForm";
 import { categoryImages } from "@/lib/categories";
 import { promo } from "@/lib/promo";
+import { STORE_URL } from "@/lib/store";
 
 export default function Home() {
   return (
@@ -45,7 +46,7 @@ export default function Home() {
             your hair healthy, beautiful and well cared for.
           </p>
           <Link
-            href="/products"
+            href={STORE_URL}
             className="mt-6 inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple transition hover:opacity-90"
           >
             Shop Now
@@ -77,7 +78,7 @@ export default function Home() {
           </div>
 
           <Link
-            href="/products"
+            href={STORE_URL}
             className="inline-block rounded-md bg-brand-gold px-8 py-4 font-semibold text-brand-purple hover:opacity-90"
           >
             Explore Offers
@@ -124,7 +125,7 @@ export default function Home() {
 
           <div className="mt-12 mb-12 text-center">
             <Link
-              href="/products"
+              href={STORE_URL}
               className="inline-block rounded-md bg-brand-purple px-8 py-4 font-semibold text-brand-ivory transition hover:opacity-90"
             >
               Explore Our Collection
@@ -209,7 +210,7 @@ export default function Home() {
 
     <div className="mt-12 text-center">
   <Link
-    href="/products"
+    href={STORE_URL}
     className="inline-block rounded-md border border-brand-gold bg-brand-purple px-10 py-4 font-semibold text-brand-gold transition hover:bg-brand-gold hover:text-brand-purple"
   >
     Explore Now
